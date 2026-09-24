@@ -58,7 +58,7 @@ In a couple of production applications running on FrankenPHP, memory and CPU usa
 
 Non-commercial projects where I go deeper into networking and platform engineering than client work usually requires.
 
-- **DN42 autonomous system.** Since May 2026 I've been running AS4242422169 in DN42 with the `fd14:e78e:db29::/48` prefix and three BGP peerings over WireGuard. BGP runs on MikroTik RouterOS; the export policy announces only the exact assigned prefix, and the import policy rejects bogons.
+- **DN42 autonomous system, [dn42-as4242422169](https://github.com/maciej-jasiewicz/dn42-as4242422169).** Since May 2026 I've been running AS4242422169 in DN42 with the `fd14:e78e:db29::/48` prefix and three BGP peerings over WireGuard. BGP runs on MikroTik RouterOS; the export policy announces only the exact assigned prefix, and the import policy rejects bogons. The repo documents the architecture, addressing, routing policy and peering setup.
 - **K3s lab.** Three Ubuntu Server 24.04 VPS nodes: one control plane and two workers, so not an HA control plane. Terraform provisions the core, and K3s, Helm, Ingress and local storage are the maintained baseline. Cilium, cert-manager, Hetzner CSI, Argo CD, Flux and Ansible were tested separately and aren't part of it.
 - **mc-monitor, [itzg/mc-monitor#113](https://github.com/itzg/mc-monitor/issues/113).** Traced why the Prometheus exporter didn't work with PROXY protocol: the `UseProxy` setting wasn't being passed to mc-pinger. Reproduced on K3s behind HAProxy and Velocity. The issue was closed after another contributor's fix was merged; my part was the diagnosis and the report.
 - **Minimal Linux.** A bootable command-line system built from the Linux kernel and BusyBox, mainly to understand how the pieces fit together.
@@ -78,4 +78,4 @@ Non-commercial projects where I go deeper into networking and platform engineeri
 
 ---
 
-Most of my commercial work lives in private repositories. The public ones here are for reproducible engineering examples, infrastructure documentation and selected independent projects.
+Most of my commercial work lives in private repositories. The public ones here are for reproducible engineering examples, infrastructure documentation and selected independent projects, starting with [dn42-as4242422169](https://github.com/maciej-jasiewicz/dn42-as4242422169).

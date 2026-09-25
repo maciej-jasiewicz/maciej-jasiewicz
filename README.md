@@ -1,81 +1,80 @@
 # Maciej Jasiewicz
 
-**Software Engineer / Web Systems Architect**  
-PHP & Laravel backend · application security · Linux infrastructure
+Software Engineer / Web Systems Architect at [ONEXO.pl](https://www.onexo.pl/). Gliwice, Poland.
 
-Most of my work is PHP/Laravel backend development, but I also care about what happens after the code is written: authentication and access control, deployment, the Linux servers everything runs on, and production incidents when they happen. A fair number of my client projects start with a system someone else left unfinished or unstable, so taking over an existing codebase is a normal part of the job for me.
+Mostly PHP and Laravel backend. I also take care of what's around the code: auth and access control, deployment, the Linux servers the app runs on, and production problems when something breaks. A lot of my client work starts with a system someone else left half-finished or unstable, so working on a codebase I didn't write is a normal part of the job.
 
-I've worked with PHP commercially since around 2021 and with Laravel since 2022. Currently I'm Tech Lead & Web Systems Architect at [ONEXO.pl](https://www.onexo.pl/), working hands-on from requirements and architecture through implementation and code review to deployment and maintenance.
+PHP commercially since around 2021, Laravel since 2022.
 
-[jasiewicz.pro](https://jasiewicz.pro) · [LinkedIn](https://www.linkedin.com/in/jasiewicz) · Gliwice, Poland
+[jasiewicz.pro](https://jasiewicz.pro) · [LinkedIn](https://www.linkedin.com/in/jasiewicz)
 
 ## Stack
 
-- **Backend:** PHP 8.x, Laravel 7–9 and 11–12, REST APIs, Eloquent, queues and Horizon
-- **Auth and security:** Laravel Policies, sessions, access and refresh tokens, Sanctum, TOTP MFA, Authentik, Cloudflare WAF, rate limiting and Zero Trust, Linux hardening
-- **Data:** PostgreSQL, MySQL, MariaDB, Redis
-- **Infrastructure and delivery:** Linux, Docker and Compose, GitHub Actions, GitLab CI, WireGuard, Cloudflare, Hetzner, AWS
-- **Frontend and mobile:** TypeScript, React, Next.js, Ionic and Capacitor, Filament
-- **Lab, not commercial:** K3s, Helm, Ingress, Terraform, BGP, IPv6, MikroTik RouterOS
+- **Backend:** PHP 8, Laravel (7–9, 11–12), REST APIs, Eloquent, queues + Horizon
+- **Auth / security:** sessions, access + refresh tokens, Laravel Policies, Sanctum, TOTP MFA, Authentik, Cloudflare WAF / rate limiting / Zero Trust, Linux hardening
+- **Data:** PostgreSQL, MySQL / MariaDB, Redis
+- **Infra and delivery:** Linux, Docker + Compose, GitHub Actions, GitLab CI, WireGuard, Cloudflare, Hetzner, AWS
+- **Frontend / mobile:** TypeScript, React, Next.js, Ionic + Capacitor, Filament
+- **Lab only, not commercial:** K3s, Helm, Ingress, Terraform, BGP, IPv6, MikroTik RouterOS
 
-## Selected work
+## What I've worked on
 
-Almost all of this is private client work, so instead of linking code I describe the problem, what I was responsible for and the decisions behind it.
+Almost all of it is private client code, so instead of links you get the problem, what I did and why.
 
 ### Device provisioning platform
 
-The client needed hardware devices to be registered, given access and provisioned with VPN configuration in a consistent way. I was responsible for the architecture, backend, device lifecycle, integrations, authentication and authorization, the API and the VPN configuration side, and I coordinated technical requirements with the device manufacturer.
+The client needed hardware devices registered, given access and set up with VPN config the same way every time, instead of configuring each one by hand across separate tools. Architecture and backend were mine, and I agreed the technical requirements directly with the device manufacturer.
 
-The core is a Laravel 11 application (PostgreSQL, Redis queues with Horizon, Docker Compose) that coordinates the whole workflow. Devices are registered by serial number or by range (mixed, comma-separated input works too) and deduplicated into a list that an administrator approves. A registration batch is roughly 2,000–3,000 devices. Access is protected with Laravel Policies and TOTP MFA with recovery codes.
+Laravel 11 on PostgreSQL, Redis queues (Horizon to see progress and failed jobs), Docker Compose. An admin enters serial numbers or ranges (a mixed, comma-separated list works too), the app deduplicates them into a list to approve, and queued jobs handle the WireGuard configs and access setup through Authentik, Nginx Proxy Manager and wg-portal. One batch is around 2,000–3,000 devices. Devices fetch their config from a REST API called by a Bash setup script. Admin access is behind Laravel Policies and TOTP MFA with recovery codes.
 
-For identity and VPN, the application integrates Authentik, Nginx Proxy Manager and wg-portal and generates WireGuard configurations from there. A REST API is the single automation interface for the Bash-based device setup scripts, which fetch and apply those configurations. I kept each component responsible for its own part, so device state isn't duplicated between them.
+Each component does its own part, so device state isn't duplicated between them.
 
-### Production DDoS incident
+### DDoS on a production service
 
-A production service was behind Cloudflare, but tightening the WAF and rate-limiting rules didn't reduce the traffic reaching the application, and Cloudflare's numbers didn't match what I saw in the flooded container logs. The requests rotated countries, providers, user agents and paths, so there was no stable pattern to block at the edge.
+The service was behind Cloudflare, but tightening WAF and rate limits didn't reduce what reached the app, and Cloudflare's numbers didn't match the flooded container logs. Requests rotated countries, providers, user agents and paths, so there was nothing stable to block at the edge.
 
-The actual problem was the origin. Its IP was publicly discoverable (I confirmed that with Censys and Shodan), Docker-published ports bypassed the UFW rules that were supposed to protect it, and there was no reverse proxy in front of the container, so the attack traffic simply went around Cloudflare.
+The real problem was the origin. Its IP was findable (checked with Censys and Shodan), Docker-published ports went around the UFW rules, and there was no reverse proxy in front of the container. The attack traffic simply skipped Cloudflare.
 
-I changed and isolated the origin IP, restricted direct access, tightened the Cloudflare WAF and rate-limiting rules (with help from [sefinek/Cloudflare-WAF-Expressions](https://github.com/sefinek/Cloudflare-WAF-Expressions)) and added database, view and route caching in the application itself. After that, legitimate users had stable access again.
+I changed and isolated the origin IP, closed direct access, tightened the WAF and rate-limiting rules (with help from [sefinek/Cloudflare-WAF-Expressions](https://github.com/sefinek/Cloudflare-WAF-Expressions)) and added DB, view and route caching in the app. After that, legitimate users had stable access again.
 
-### Authentication for an internal mobile app
+### Auth for an internal mobile app
 
-An internal Ionic/Capacitor app for a printing company. Warehouse staff tag paper rolls by type and brand, machine operators mark how much of a roll is left, and the backend tracks material usage and stock.
+Ionic/Capacitor app for a printing company. Warehouse staff tag paper rolls by type and brand, machine operators mark how much of a roll is left, and the backend tracks material usage and stock.
 
-I designed the change of its API from session-based authentication to access and refresh tokens, along with the mobile client built around it. Tokens made sense here because the client is a mobile app; for first-party browser applications I usually stick with sessions and cookies.
+I built the mobile client and designed moving the API from session auth to access + refresh tokens. Tokens because the client is a mobile app. For first-party browser apps I usually stay with sessions and cookies.
 
 ### zeskanuj.com
 
-A marketing platform for restaurants, built by two developers in August–September 2024. I was the technical lead: architecture, data model, Laravel 11 backend, infrastructure and CI/CD were mine, and I reviewed the React frontend against the intended architecture and product requirements.
+Marketing platform for restaurants, two developers, Aug–Sep 2024. I was the tech lead: architecture, data model, Laravel 11 backend, Docker and GitHub Actions deploys to Hetzner. I also reviewed the React frontend against the architecture and product requirements.
 
-To keep the scope realistic, Filament covers the admin and CMS side instead of a separate internal frontend. Stack: Laravel, React, PostgreSQL, Redis, REST API, Docker, GitHub Actions and Hetzner. Development stopped when the project's funding ended.
+Filament covers admin and CMS, so we didn't have to build a separate internal frontend. Development stopped when the funding ended.
 
-### FrankenPHP → Swoole migration
+### FrankenPHP → Swoole
 
-In a couple of production applications running on FrankenPHP, memory and CPU usage kept growing over time without a matching growth in traffic. I moved the affected applications to Swoole and accepted slightly lower throughput in exchange for lower memory overhead and more predictable behaviour. This fixed the symptom; I never got to a proven root cause, so I don't present it as one.
+In a couple of production apps on FrankenPHP, memory and CPU kept growing without a matching growth in traffic. I moved them to Swoole: slightly lower throughput, but lower memory overhead and more predictable behaviour. That fixed the symptom. I never proved the root cause, so I don't claim one.
 
-## Independent infrastructure work
+## Outside client work
 
-Non-commercial projects where I go deeper into networking and platform engineering than client work usually requires.
+Non-commercial. This is where I go deeper into networking and platform stuff than client projects need.
 
-- **DN42 autonomous system, [dn42-as4242422169](https://github.com/maciej-jasiewicz/dn42-as4242422169).** Since May 2026 I've been running AS4242422169 in DN42 with the `fd14:e78e:db29::/48` prefix and three BGP peerings over WireGuard. BGP runs on MikroTik RouterOS; the export policy announces only the exact assigned prefix, and the import policy rejects bogons. The repo documents the architecture, addressing, routing policy and peering setup.
-- **K3s lab.** Three Ubuntu Server 24.04 VPS nodes: one control plane and two workers, so not an HA control plane. Terraform provisions the core, and K3s, Helm, Ingress and local storage are the maintained baseline. Cilium, cert-manager, Hetzner CSI, Argo CD, Flux and Ansible were tested separately and aren't part of it.
-- **mc-monitor, [itzg/mc-monitor#113](https://github.com/itzg/mc-monitor/issues/113).** Traced why the Prometheus exporter didn't work with PROXY protocol: the `UseProxy` setting wasn't being passed to mc-pinger. Reproduced on K3s behind HAProxy and Velocity. The issue was closed after another contributor's fix was merged; my part was the diagnosis and the report.
-- **Minimal Linux.** A bootable command-line system built from the Linux kernel and BusyBox, mainly to understand how the pieces fit together.
+- **DN42 autonomous system: [dn42-as4242422169](https://github.com/maciej-jasiewicz/dn42-as4242422169).** Running AS4242422169 since May 2026, IPv6-only, `fd14:e78e:db29::/48`. Three BGP peerings over WireGuard on MikroTik RouterOS. Export announces only my exact /48, import rejects bogons. The repo has the sanitized RouterOS config and notes.
+- **K3s lab.** Three Ubuntu 24.04 VPS nodes: one control plane, two workers (so no HA control plane). Terraform provisions the core, the maintained baseline is K3s, Helm, Ingress and local storage. Cilium, cert-manager, Hetzner CSI, Argo CD, Flux and Ansible were tested separately and aren't part of it.
+- **[itzg/mc-monitor#113](https://github.com/itzg/mc-monitor/issues/113).** Found why the Prometheus exporter didn't work with PROXY protocol (`UseProxy` wasn't passed to mc-pinger), reproduced it on K3s behind HAProxy and Velocity and reported it. The fix was merged from another contributor, my part was the diagnosis.
+- **Minimal Linux.** Bootable CLI system built from the kernel and BusyBox, mostly to see how the pieces fit together.
 
 ## How I work
 
-- **Diagnose before changing.** Before proposing changes I look at the code, deployment, logs and infrastructure. In the DDoS case that's what pointed to the exposed origin instead of more WAF rules.
-- **Deployment should be boring.** In my first Laravel job we deployed with `git pull` on the server and sometimes resolved merge conflicts directly in production. Since then I keep builds and deployments in version-controlled pipelines, without steps that only one person knows.
-- **Design for the next engineer.** I document architecture, configuration, deployment and the reasoning behind decisions. When I had to leave a project at short notice, another developer took it over and finished it without me walking them through it.
-- **Complexity only when it pays for itself.** Static Next.js instead of WordPress for IceHost's website, where no server runtime was needed. Filament instead of a custom admin panel. K3s instead of a full Kubernetes distribution in the lab.
+- **Diagnose before changing.** Code, deployment, logs and infra first, then changes. In the DDoS case that's what showed the exposed origin instead of "more WAF rules".
+- **Deployment should be boring.** My first Laravel job deployed with `git pull` on the server, sometimes with merge conflicts fixed in production. Since then builds and deploys live in version-controlled pipelines, not in one person's head.
+- **Design for the next engineer.** I document architecture, config, deployment and why decisions were made. When I had to leave a project at short notice, another developer took it over and finished it without me walking them through it.
+- **Complexity only when it pays for itself.** Static Next.js instead of WordPress where no server runtime was needed, Filament instead of a custom admin panel, K3s instead of a full Kubernetes distro in the lab.
 
-## Currently developing
+## Currently learning
 
-- Automated testing in Laravel beyond the basics: feature and integration tests with Pest and PHPUnit
-- Identity: OAuth 2.0 and OpenID Connect implementation, later SAML and LDAP
-- Production-grade infrastructure as code and observability
+- Testing in Laravel beyond the basics: feature and integration tests with Pest / PHPUnit
+- OAuth 2.0 and OpenID Connect implementation, later SAML and LDAP
+- Infrastructure as code and observability closer to production
 
 ---
 
-Most of my commercial work lives in private repositories. The public ones here are for reproducible engineering examples, infrastructure documentation and selected independent projects, starting with [dn42-as4242422169](https://github.com/maciej-jasiewicz/dn42-as4242422169).
+Most of my commercial work lives in private repos. The public ones are for reproducible examples, infrastructure docs and selected independent projects.

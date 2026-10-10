@@ -1,12 +1,14 @@
 # Maciej Jasiewicz
 
-Software Engineer / Web Systems Architect at [ONEXO.pl](https://www.onexo.pl/). Gliwice, Poland.
+**Backend Software Engineer · PHP / Laravel · Application Security & Infrastructure**
 
-Mostly PHP and Laravel backend. I also take care of what's around the code: auth and access control, deployment, the Linux servers the app runs on, and production problems when something breaks. A lot of my client work starts with a system someone else left half-finished or unstable, so working on a codebase I didn't write is a normal part of the job.
+I build and maintain PHP/Laravel applications, REST APIs and integrations. My work includes PostgreSQL data modelling, Redis queues, authentication and authorization, deployment and production troubleshooting with Linux, Docker and CI/CD. I also take over existing systems, improve their reliability and document them for continued development.
 
-PHP commercially since around 2021, Laravel since 2022.
+Commercial PHP experience since around 2021; Laravel since 2022. Currently working as a Software Engineer / Web Systems Architect at [ONEXO.pl](https://www.onexo.pl/).
 
-[jasiewicz.pro](https://jasiewicz.pro) · [LinkedIn](https://www.linkedin.com/in/jasiewicz)
+Based in Poland, open to remote backend and backend-focused full-stack roles, through employment or long-term contracts.
+
+[Portfolio](https://jasiewicz.pro) · [LinkedIn](https://www.linkedin.com/in/jasiewicz) · [Email](mailto:maciej@jasiewicz.pro)
 
 ## Stack
 

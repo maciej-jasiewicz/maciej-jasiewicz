@@ -19,42 +19,6 @@ Based in Poland, open to remote backend and backend-focused full-stack roles, th
 - **Frontend / mobile:** TypeScript, React, Next.js, Ionic + Capacitor, Filament
 - **Lab only, not commercial:** K3s, Helm, Ingress, Terraform, BGP, IPv6, MikroTik RouterOS
 
-## What I've worked on
-
-Almost all of it is private client code, so instead of links you get the problem, what I did and why.
-
-### Device provisioning platform
-
-The client needed hardware devices registered, given access and set up with VPN config the same way every time, instead of configuring each one by hand across separate tools. Architecture and backend were mine, and I agreed the technical requirements directly with the device manufacturer.
-
-Laravel 11 on PostgreSQL, Redis queues (Horizon to see progress and failed jobs), Docker Compose. An admin enters serial numbers or ranges (a mixed, comma-separated list works too), the app deduplicates them into a list to approve, and queued jobs handle the WireGuard configs and access setup through Authentik, Nginx Proxy Manager and wg-portal. One batch is around 2,000–3,000 devices. Devices fetch their config from a REST API called by a Bash setup script. Admin access is behind Laravel Policies and TOTP MFA with recovery codes.
-
-Each component does its own part, so device state isn't duplicated between them.
-
-### DDoS on a production service
-
-The service was behind Cloudflare, but tightening WAF and rate limits didn't reduce what reached the app, and Cloudflare's numbers didn't match the flooded container logs. Requests rotated countries, providers, user agents and paths, so there was nothing stable to block at the edge.
-
-The real problem was the origin. Its IP was findable (checked with Censys and Shodan), Docker-published ports went around the UFW rules, and there was no reverse proxy in front of the container. The attack traffic simply skipped Cloudflare.
-
-I changed and isolated the origin IP, closed direct access, tightened the WAF and rate-limiting rules (with help from [sefinek/Cloudflare-WAF-Expressions](https://github.com/sefinek/Cloudflare-WAF-Expressions)) and added DB, view and route caching in the app. After that, legitimate users had stable access again.
-
-### Auth for an internal mobile app
-
-Ionic/Capacitor app for a printing company. Warehouse staff tag paper rolls by type and brand, machine operators mark how much of a roll is left, and the backend tracks material usage and stock.
-
-I built the mobile client and designed moving the API from session auth to access + refresh tokens. Tokens because the client is a mobile app. For first-party browser apps I usually stay with sessions and cookies.
-
-### zeskanuj.com
-
-Marketing platform for restaurants, two developers, Aug–Sep 2024. I was the tech lead: architecture, data model, Laravel 11 backend, Docker and GitHub Actions deploys to Hetzner. I also reviewed the React frontend against the architecture and product requirements.
-
-Filament covers admin and CMS, so we didn't have to build a separate internal frontend. Development stopped when the funding ended.
-
-### FrankenPHP → Swoole
-
-In a couple of production apps on FrankenPHP, memory and CPU kept growing without a matching growth in traffic. I moved them to Swoole: slightly lower throughput, but lower memory overhead and more predictable behaviour. That fixed the symptom. I never proved the root cause, so I don't claim one.
-
 ## Outside client work
 
 Non-commercial. This is where I go deeper into networking and platform stuff than client projects need.

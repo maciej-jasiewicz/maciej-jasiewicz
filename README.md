@@ -1,46 +1,39 @@
 # Maciej Jasiewicz
 
-**Backend Software Engineer · PHP / Laravel · Application Security & Infrastructure**
+**Backend Software Engineer · PHP & Laravel · application security, Linux and deployment**
 
-I build and maintain PHP/Laravel applications, REST APIs and integrations. My work includes PostgreSQL data modelling, Redis queues, authentication and authorization, deployment and production troubleshooting with Linux, Docker and CI/CD. I also take over existing systems, improve their reliability and document them for continued development.
+I build backend systems a business can rely on: modelled on its real rules, secure by design and kept stable in production. I have worked commercially with PHP and Laravel since 2022. At [ONEXO.pl](https://www.onexo.pl/) I am a Software Engineer (Full-Stack, Web Systems) and the code owner of the company's repositories: I review and merge the team's changes, approve releases and deploy them to production.
 
-Commercial PHP experience since around 2021; Laravel since 2022. Currently working as a Software Engineer / Web Systems Architect at [ONEXO.pl](https://www.onexo.pl/).
-
-Based in Poland, open to remote backend and backend-focused full-stack roles, through employment or long-term contracts.
-
-[Portfolio](https://jasiewicz.pro) · [LinkedIn](https://www.linkedin.com/in/jasiewicz) · [Email](mailto:maciej@jasiewicz.pro)
-
-## Stack
-
-- **Backend:** PHP 8, Laravel (7–9, 11–12), REST APIs, Eloquent, queues + Horizon
-- **Auth / security:** sessions, access + refresh tokens, Laravel Policies, Sanctum, TOTP MFA, Authentik, Cloudflare WAF / rate limiting / Zero Trust, Linux hardening
-- **Data:** PostgreSQL, MySQL / MariaDB, Redis
-- **Infra and delivery:** Linux, Docker + Compose, GitHub Actions, GitLab CI, WireGuard, Cloudflare, Hetzner, AWS
-- **Frontend / mobile:** TypeScript, React, Next.js, Ionic + Capacitor, Filament
-- **Lab only, not commercial:** K3s, Helm, Ingress, Terraform, BGP, IPv6, MikroTik RouterOS
-
-## Outside client work
-
-Non-commercial. This is where I go deeper into networking and platform stuff than client projects need.
-
-- **DN42 autonomous system: [dn42-as4242422169](https://github.com/maciej-jasiewicz/dn42-as4242422169).** Running AS4242422169 since May 2026, IPv6-only, `fd14:e78e:db29::/48`. Three BGP peerings over WireGuard on MikroTik RouterOS. Export announces only my exact /48, import rejects bogons. The repo has the sanitized RouterOS config and notes.
-- **K3s lab.** Three Ubuntu 24.04 VPS nodes: one control plane, two workers (so no HA control plane). Terraform provisions the core, the maintained baseline is K3s, Helm, Ingress and local storage. Cilium, cert-manager, Hetzner CSI, Argo CD, Flux and Ansible were tested separately and aren't part of it.
-- **[itzg/mc-monitor#113](https://github.com/itzg/mc-monitor/issues/113).** Found why the Prometheus exporter didn't work with PROXY protocol (`UseProxy` wasn't passed to mc-pinger), reproduced it on K3s behind HAProxy and Velocity and reported it. The fix was merged from another contributor, my part was the diagnosis.
-- **Minimal Linux.** Bootable CLI system built from the kernel and BusyBox, mostly to see how the pieces fit together.
-
-## How I work
-
-- **Diagnose before changing.** Code, deployment, logs and infra first, then changes. In the DDoS case that's what showed the exposed origin instead of "more WAF rules".
-- **Deployment should be boring.** My first Laravel job deployed with `git pull` on the server, sometimes with merge conflicts fixed in production. Since then builds and deploys live in version-controlled pipelines, not in one person's head.
-- **Design for the next engineer.** I document architecture, config, deployment and why decisions were made. When I had to leave a project at short notice, another developer took it over and finished it without me walking them through it.
-- **Complexity only when it pays for itself.** Static Next.js instead of WordPress where no server runtime was needed, Filament instead of a custom admin panel, K3s instead of a full Kubernetes distro in the lab.
-
-## Currently learning
-
-- Testing in Laravel beyond the basics: feature and integration tests with Pest / PHPUnit
-- OAuth 2.0 and OpenID Connect implementation, later SAML and LDAP
-- Infrastructure as code and observability closer to production
+Gliwice, Poland · remote, or hybrid within Silesia
+[jasiewicz.pro](https://jasiewicz.pro) · [LinkedIn](https://www.linkedin.com/in/jasiewicz) · [maciej@jasiewicz.pro](mailto:maciej@jasiewicz.pro)
 
 ---
 
-Most of my commercial work lives in private repos. The public ones are for reproducible examples, infrastructure docs and selected independent projects.
+## Public work you can check
+
+- **[dn42-as4242422169](https://github.com/maciej-jasiewicz/dn42-as4242422169)**, personal and non-commercial. I operate AS4242422169 on the DN42 overlay network: three eBGP peerings over WireGuard with one DN42 operator, on MikroTik RouterOS 7. It announces only its own /48 (`fd14:e78e:db29::/48`) and accepts only prefixes from the DN42 range, which also keeps out a default route and public prefixes. The repo holds sanitized RouterOS configuration and notes.
+- **[itzg/mc-monitor#113](https://github.com/itzg/mc-monitor/issues/113)**: diagnosed why the Prometheus exporter did not work behind the PROXY protocol (`UseProxy` was not passed to mc-pinger) and reproduced it with Velocity, HAProxy and K3s. The fix was merged later from another contributor; my part was the diagnosis and the report.
+- **[nestjs/throttler#1709](https://github.com/nestjs/throttler/pull/1709)**: merged README correction.
+- **[codeigniter4/translations#3](https://github.com/codeigniter4/translations/pull/3)**: added the Polish translation (21 files); listed as the Polish locale maintainer.
+- **Courses:** introductory badges on [Credly](https://www.credly.com/users/jasiewicz/badges) (Isovalent Cilium and eBPF, Cisco) and [SymfonyCasts](https://symfonycasts.com/certificates/A557166AC155).
+
+Earlier I also ran a three-node K3s lab (one control plane, two workers) provisioned with Terraform, with Helm, Ingress and local storage as the baseline and experiments kept separate. It no longer runs, and it was never commercial work.
+
+## Stack
+
+- **Backend:** PHP 8, Laravel (5.8 and 8–13), Eloquent, queues, batches and Horizon, Octane (FrankenPHP, Swoole), Sanctum, Fortify, Cashier, Policies, FilamentPHP 3 and 5, Saloon, REST APIs
+- **Security:** session and token authentication, TOTP 2FA with recovery codes, record-level access, GDPR features, audit logging, rate limiting, Authentik integration, Cloudflare WAF and Zero Trust Access, Linux hardening
+- **Data:** PostgreSQL, MySQL / MariaDB, Redis
+- **Infrastructure and delivery:** Linux (Ubuntu, Debian), Docker and Compose, Nginx, PM2, Supervisor, CloudPanel, Coolify, Cloudflare, Hetzner, WireGuard, GitHub Actions, GitLab CI, Trivy, Sentry
+- **Frontend and mobile:** TypeScript, React, Next.js, Inertia, Tailwind CSS, Ionic / Capacitor
+- **Personal labs only:** K3s, Helm, Ingress, Terraform, BGP, IPv6, MikroTik RouterOS
+
+## Where I am growing
+
+- **Automated testing.** My projects use Pest, with tests mostly AI-generated, plus manual regression after changes. Next: designing feature and integration tests myself and running them in CI.
+- **Identity.** OAuth 2.0 and OpenID Connect implementation, then SAML and LDAP.
+- **Infrastructure as code and observability** closer to production.
+
+## Open to
+
+Roles where my strongest experience counts: backend engineering in PHP and Laravel, and work where application code, security and infrastructure meet. Recommendations from my manager at ONEXO, a teammate and a client are on [LinkedIn](https://www.linkedin.com/in/jasiewicz).

@@ -1,39 +1,35 @@
 # Maciej Jasiewicz
 
-**Backend Software Engineer · PHP & Laravel · application security, Linux and deployment**
+Software engineer at ONEXO.pl. I build back-end systems in PHP and Laravel for things a company runs on, and I usually deploy and maintain them on Linux myself. Front ends for client sites are Next.js.
 
-I build backend systems a business can rely on: modelled on its real rules, secure by design and kept stable in production. I have worked commercially with PHP and Laravel since 2022. At [ONEXO.pl](https://www.onexo.pl/) I am a Software Engineer (Full-Stack, Web Systems) and the code owner of the company's repositories: I review and merge the team's changes, approve releases and deploy them to production.
+Almost all of my commercial code is in private repositories. Below is what I worked on and what problem it solved, followed by what you can look at here.
 
-Gliwice, Poland · remote, or hybrid within Silesia
-[jasiewicz.pro](https://jasiewicz.pro) · [LinkedIn](https://www.linkedin.com/in/jasiewicz) · [maciej@jasiewicz.pro](mailto:maciej@jasiewicz.pro)
+## Recent work
 
----
+**Internal CRM at ONEXO (2026, used by the team).** The sales agreement defines protection periods for submitted clients, commission reserves and when a monthly statement becomes final. The CRM applies those rules: periods in business days, statements locked after publication and checked with a hash. It stores data of people the team calls, so it also keeps GDPR registers, an objection list stored as HMAC hashes, and an audit log chained with HMAC that a scheduled job verifies daily. Laravel 13, Filament 5, PostgreSQL. I wrote most of it; larger changes were made with an AI coding agent and reviewed by me.
 
-## Public work you can check
+**Order app takeover for Altholz (2026, in use at the client).** A prototype on Cloudflare Workers written by someone else, rewritten in Next.js 16 with MariaDB and S3 on the client's server. Data migrated with a verification script. From a security review: order and stock now saved in one atomic write, secrets out of the code, httpOnly session cookie, rate-limited login. The client got a report that also lists what is still open.
 
-- **[dn42-as4242422169](https://github.com/maciej-jasiewicz/dn42-as4242422169)**, personal and non-commercial. I operate AS4242422169 on the DN42 overlay network: three eBGP peerings over WireGuard with one DN42 operator, on MikroTik RouterOS 7. It announces only its own /48 (`fd14:e78e:db29::/48`) and accepts only prefixes from the DN42 range, which also keeps out a default route and public prefixes. The repo holds sanitized RouterOS configuration and notes.
-- **[itzg/mc-monitor#113](https://github.com/itzg/mc-monitor/issues/113)**: diagnosed why the Prometheus exporter did not work behind the PROXY protocol (`UseProxy` was not passed to mc-pinger) and reproduced it with Velocity, HAProxy and K3s. The fix was merged later from another contributor; my part was the diagnosis and the report.
-- **[nestjs/throttler#1709](https://github.com/nestjs/throttler/pull/1709)**: merged README correction.
-- **[codeigniter4/translations#3](https://github.com/codeigniter4/translations/pull/3)**: added the Polish translation (21 files); listed as the Polish locale maintainer.
-- **Courses:** introductory badges on [Credly](https://www.credly.com/users/jasiewicz/badges) (Isovalent Cilium and eBPF, Cisco) and [SymfonyCasts](https://symfonycasts.com/certificates/A557166AC155).
 
-Earlier I also ran a three-node K3s lab (one control plane, two workers) provisioned with Terraform, with Helm, Ingress and local storage as the baseline and experiments kept separate. It no longer runs, and it was never commercial work.
 
-## Stack
+## Public
 
-- **Backend:** PHP 8, Laravel (5.8 and 8–13), Eloquent, queues, batches and Horizon, Octane (FrankenPHP, Swoole), Sanctum, Fortify, Cashier, Policies, FilamentPHP 3 and 5, Saloon, REST APIs
-- **Security:** session and token authentication, TOTP 2FA with recovery codes, record-level access, GDPR features, audit logging, rate limiting, Authentik integration, Cloudflare WAF and Zero Trust Access, Linux hardening
-- **Data:** PostgreSQL, MySQL / MariaDB, Redis
-- **Infrastructure and delivery:** Linux (Ubuntu, Debian), Docker and Compose, Nginx, PM2, Supervisor, CloudPanel, Coolify, Cloudflare, Hetzner, WireGuard, GitHub Actions, GitLab CI, Trivy, Sentry
-- **Frontend and mobile:** TypeScript, React, Next.js, Inertia, Tailwind CSS, Ionic / Capacitor
-- **Personal labs only:** K3s, Helm, Ingress, Terraform, BGP, IPv6, MikroTik RouterOS
+- [dn42-as4242422169](https://github.com/maciej-jasiewicz/dn42-as4242422169) - my DN42 network: three eBGP sessions over WireGuard on MikroTik RouterOS 7, announcing one /48 and accepting only DN42 prefixes.
+- Polish translation for CodeIgniter 4 ([codeigniter4/translations#3](https://github.com/codeigniter4/translations/pull/3)); I'm listed as the Polish locale maintainer.
+- A README fix in [nestjs/throttler#1709](https://github.com/nestjs/throttler/pull/1709).
+- A diagnosis of a missing PROXY protocol option in [itzg/mc-monitor#113](https://github.com/itzg/mc-monitor/issues/113).
 
-## Where I am growing
+## Earlier
 
-- **Automated testing.** My projects use Pest, with tests mostly AI-generated, plus manual regression after changes. Next: designing feature and integration tests myself and running them in CI.
-- **Identity.** OAuth 2.0 and OpenID Connect implementation, then SAML and LDAP.
-- **Infrastructure as code and observability** closer to production.
+WEBERRY (2023-2024): Next.js and Strapi sites and their Linux servers, then technical lead of a two-person team on Laravel 11 back ends.
+ConnectTo Event Solutions (2022-2023): my first developer job, a Laravel 5.8 platform for event registration and tickets.
 
-## Open to
+In 2025 I learned Kubernetes on a K3s lab (three VPS, Terraform, Helm). It's shut down now and I haven't used Kubernetes in paid work.
 
-Roles where my strongest experience counts: backend engineering in PHP and Laravel, and work where application code, security and infrastructure meet. Recommendations from my manager at ONEXO, a teammate and a client are on [LinkedIn](https://www.linkedin.com/in/jasiewicz).
+## Next
+
+Automated testing and OAuth/OIDC. The Pest tests in my projects are mostly AI-generated, and I want to get better at designing tests myself.
+
+## Contact
+
+maciej@jasiewicz.pro · [jasiewicz.pro](https://jasiewicz.pro) · [LinkedIn](https://www.linkedin.com/in/jasiewicz)

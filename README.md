@@ -6,7 +6,7 @@ Almost all of my commercial code is in private repositories. Below is what I wor
 
 ## Recent work
 
-**Internal CRM at ONEXO (2026, used by the team).** The sales agreement defines protection periods for submitted clients, commission reserves and when a monthly statement becomes final. The CRM applies those rules: periods in business days, statements locked after publication and checked with a hash. It stores data of people the team calls, so it also keeps GDPR registers, an objection list stored as HMAC hashes, and an audit log chained with HMAC that a scheduled job verifies daily. Laravel 13, Filament 5, PostgreSQL. I wrote most of it; larger changes were made with an AI coding agent and reviewed by me.
+**Internal CRM at ONEXO (2026, used by the team).** The sales agreement defines protection periods for submitted clients, commission reserves and when a monthly statement becomes final. The CRM applies those rules: periods in business days, statements locked after publication and checked with a hash. It stores data of people the team calls, so it anonymises stale leads, keeps personal data in the audit log only as fingerprints, and chains that log with HMAC, verified daily by a scheduled job. Laravel 13, Filament 5, PostgreSQL. I wrote most of it; larger changes were made with an AI coding agent and reviewed by me.
 
 **Order app takeover for Altholz (2026, in use at the client).** A prototype on Cloudflare Workers written by someone else, rewritten in Next.js 16 with MariaDB and S3 on the client's server. Data migrated with a verification script. From a security review: order and stock now saved in one atomic write, secrets out of the code, httpOnly session cookie, rate-limited login. The client got a report that also lists what is still open.
 

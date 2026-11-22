@@ -10,7 +10,13 @@ Almost all of my commercial code is in private repositories. Below is what I wor
 
 **Order app takeover for Altholz (2026, in use at the client).** A prototype on Cloudflare Workers written by someone else, rewritten in Next.js 16 with MariaDB and S3 on the client's server. Data migrated with a verification script. From a security review: order and stock now saved in one atomic write, secrets out of the code, httpOnly session cookie, rate-limited login. The client got a report that also lists what is still open.
 
+## Writing & case studies
 
+- [Taking over an existing Laravel application: what to audit first](https://jasiewicz.pro/notes/taking-over-an-existing-laravel-application/) - first-week checklist for inherited PHP/Laravel systems.
+- [A tamper-evident audit log in Laravel: HMAC chain and daily anchors](https://jasiewicz.pro/notes/tamper-evident-audit-log-in-laravel/) - how the ONEXO CRM audit trail works in practice.
+- [Docker published ports bypass UFW: why it happens and how to fix it](https://jasiewicz.pro/notes/docker-published-ports-bypass-ufw/) - why origin servers stay exposed behind Cloudflare and how to lock them down.
+- [DDoS incident caused by an exposed origin](https://jasiewicz.pro/work/ddos-origin-exposure/) - case study on diagnosing and closing a Cloudflare bypass.
+- [Hardware device provisioning platform](https://jasiewicz.pro/work/device-provisioning-platform/) - case study on batch provisioning with Laravel 11, Horizon, WireGuard, and Authentik (tested on batches of hundreds in a test environment).
 
 ## Public
 
@@ -32,4 +38,4 @@ Automated testing and OAuth/OIDC. The Pest tests in my projects are mostly AI-ge
 
 ## Contact
 
-maciej@jasiewicz.pro · [jasiewicz.pro](https://jasiewicz.pro) · [LinkedIn](https://www.linkedin.com/in/jasiewicz)
+maciej@jasiewicz.pro · [jasiewicz.pro](https://jasiewicz.pro/) · [Services](https://jasiewicz.pro/services/) · [LinkedIn](https://www.linkedin.com/in/jasiewicz/)

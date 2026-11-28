@@ -1,6 +1,6 @@
 # Maciej Jasiewicz
 
-Software engineer at ONEXO.pl. I build back-end systems in PHP and Laravel for things a company runs on, and I usually deploy and maintain them on Linux myself. Front ends for client sites are Next.js.
+Software engineer. I build back-end systems in PHP and Laravel for things a company runs on, and I usually deploy and maintain them on Linux myself. Front ends for client sites are Next.js.
 
 Almost all of my commercial code is in private repositories. Below is what I worked on and what problem it solved, followed by what you can look at here.
 

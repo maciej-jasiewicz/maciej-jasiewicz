@@ -1,12 +1,10 @@
 # Maciej Jasiewicz
 
-Software Engineer based in Poland. I've been building commercial web applications since 2022, primarily with PHP and Laravel.
+I'm a software engineer from Poland. I've been building web applications commercially since 2022, mainly with PHP and Laravel. I also work with TypeScript, React and Next.js.
 
-My work extends beyond writing code. I take part in defining requirements, making technical decisions, deploying applications and maintaining them in production.
+I work on applications from requirements and implementation to deployment and maintenance. When choosing a technical solution, I consider not only how well it works, but also what it costs to build and maintain.
 
-I'm interested in how technical decisions affect business outcomes, particularly when it comes to complexity, reliability and long-term maintenance costs.
-
-Outside of commercial projects, I explore Linux infrastructure, networking and AI-assisted software development.
+Outside of commercial work, I experiment with Linux infrastructure, networking, BGP and IPv6. I'm also interested in how AI changes software development, particularly how we design systems and verify the code we produce.
 
 ### Technologies
 

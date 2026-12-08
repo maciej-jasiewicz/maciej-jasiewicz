@@ -1,16 +1,18 @@
-## Hi there 👋
+# Maciej Jasiewicz
 
-<!--
-**maciej-jasiewicz/maciej-jasiewicz** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Software Engineer based in Poland. I've been building commercial web applications since 2022, primarily with PHP and Laravel.
 
-Here are some ideas to get you started:
+My work extends beyond writing code. I take part in defining requirements, making technical decisions, deploying applications and maintaining them in production.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+I'm interested in how technical decisions affect business outcomes, particularly when it comes to complexity, reliability and long-term maintenance costs.
+
+Outside of commercial projects, I explore Linux infrastructure, networking and AI-assisted software development.
+
+### Technologies
+
+- **Backend:** PHP, Laravel, Go
+- **Frontend:** TypeScript, React, Next.js
+- **Databases:** PostgreSQL, MySQL, Redis
+- **Infrastructure:** Linux, Docker, Nginx, CI/CD
+
+[**jasiewicz.pro**](https://jasiewicz.pro)
